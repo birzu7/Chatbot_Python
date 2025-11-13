@@ -1,0 +1,23 @@
+import os
+from openai import OpenAI
+
+# Initialize the client safely
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+print("ChatGPT Chatbot (type 'quit' to exit)")
+
+while True:
+    user_input = input("You: ")
+
+    if user_input.lower() == "quit":
+        break
+
+    response = client.chat.completions.create(
+        model="gpt-4.1-mini",
+        messages=[
+            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "user", "content": user_input},
+        ]
+    )
+
+    print("Bot:", response.choices[0].message.content)
